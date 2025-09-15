@@ -1,0 +1,10 @@
+services:
+  k6:
+    image: grafana/k6:latest
+    volumes:
+      - ./src:/home/k6/src:ro
+      - ./results:/home/k6/results
+    working_dir: /home/k6
+    command: run checkout.js
+    tty: true
+    stdin_open: true

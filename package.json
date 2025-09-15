@@ -1,0 +1,15 @@
+{
+  "name": "accenture-performance-challenge",
+  "version": "1.0.0",
+  "author": "Lucas Rangel",
+  "description": "Desafio prático de Performance - Accenture",
+  "main": "src/checkout.js",
+  "scripts": {
+    "test": "mkdir -p results && docker compose run --rm k6 run --log-output=stdout /home/k6/src/checkout.js | tee /dev/tty | grep 'source=console' > results/orders.csv",
+    "test:open": "open results/report.html",
+    "test:all": "npm run test && npm run test:open",
+    "clean": "rm -f results/orders.csv"
+  },
+  "license": "ISC",
+  "type": "commonjs"
+}
